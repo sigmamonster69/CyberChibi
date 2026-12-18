@@ -1,4 +1,4 @@
-<img src="./Cyberchibi penguin with cyan wordmark.png" width="350">
+<img src="./Cyberchibi penguin with cyan wordmark.png" width="400">
 
 # CyberChibi
 
