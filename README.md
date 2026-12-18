@@ -1,5 +1,5 @@
-![This is a image placeholder](https://github.com/sigmamonster69/CyberChibi/blob/main/Cyberchibi%20penguin%20with%20cyan%20wordmark.png?raw=true)
+<img src="./Cyberchibi penguin with cyan wordmark.png" width="350">
+
 # CyberChibi
-CyberChibi is a opensource miniature project built to help students from K-12 learn the importance of CyberSecurity and to inspire the next generation of Cyber Security Analysts! 
 
-
+CyberChibi is an open-source miniature project built to help K-12 students learn the importance of cybersecurity and inspire the next generation of cybersecurity analysts!!
