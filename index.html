@@ -1,30 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Meta tags for SEO and mobile responsiveness -->
+    <!-- Character encoding and viewport -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberChibi - Learn Cybersecurity</title>
-    <!-- External stylesheet for CyberChibi -->
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="CyberChibi is an educational platform teaching K-12 students cybersecurity fundamentals through age-appropriate lessons. Learn online safety, digital threats, and prepare for a career as a Cyber Security Analyst.">
+    <meta name="keywords" content="cybersecurity education, K-12 cyber security, online safety for kids, cyber security analyst, digital literacy, internet safety">
+    <meta name="author" content="CyberChibi">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags for social sharing -->
+    <meta property="og:title" content="CyberChibi - Inspiring the Next Generation of Cyber Security Analysts">
+    <meta property="og:description" content="Educational platform teaching K-12 students cybersecurity through interactive roadmaps and age-appropriate content.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/babymoney/CyberChibi">
+    <meta property="og:image" content="Cyberchibi penguin with cyan wordmark.png">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CyberChibi - Learn Cybersecurity">
+    <meta name="twitter:description" content="Educational platform for K-12 students to learn cybersecurity fundamentals.">
+    
+    <!-- Page Title -->
+    <title>CyberChibi - Learn Cybersecurity | K-12 Education Platform</title>
+    
+    <!-- External Stylesheet -->
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
     <!-- Main header with project introduction -->
-    <header>
+    <header role="banner">
         <h1>CyberChibi</h1>
-        <p>Welcome to the platform for the next generation of Cyber Security Analysts!!</p>
+        <p>Welcome to the platform for the next generation of Cyber Security Analysts!</p>
     </header>
 
-    <main>
+    <!-- Main content area -->
+    <main id="main-content" role="main">
         <!-- About section explaining the project's purpose -->
-        <section>
-            <h2>About CyberChibi</h2>
+        <section aria-labelledby="about-heading">
+            <h2 id="about-heading">About CyberChibi</h2>
             <p>CyberChibi is a miniature project built to help students from K-12 learn the importance of CyberSecurity and to inspire the next generation of Cyber Security Analysts.</p>
         </section>
 
         <!-- Why cybersecurity matters - basic concepts for children -->
-        <section>
-            <h2>Why Cybersecurity Matters</h2>
+        <section aria-labelledby="why-heading">
+            <h2 id="why-heading">Why Cybersecurity Matters</h2>
             <ul>
                 <li><strong>Protect your information:</strong> Keep your personal details safe online</li>
                 <li><strong>Stop digital threats:</strong> Learn about viruses, hackers, and how to stay safe</li>
@@ -33,13 +58,13 @@
         </section>
 
         <!-- Roadmap for children to understand cybersecurity learning path -->
-        <section>
-            <h2>Cybersecurity Learning Roadmap</h2>
+        <section aria-labelledby="roadmap-heading">
+            <h2 id="roadmap-heading">Cybersecurity Learning Roadmap</h2>
             <p>Follow this path to become a Cyber Security Analyst:</p>
             
             <div class="roadmap">
                 <!-- Level 1: Elementary School (Ages 5-10) -->
-                <div class="roadmap-item">
+                <article class="roadmap-item">
                     <h3>Level 1: Digital Citizen (Elementary School)</h3>
                     <p><strong>Age:</strong> K-5<br>
                     <strong>Goal:</strong> Learn basic online safety</p>
@@ -58,10 +83,10 @@
                         <li>Play online safety games</li>
                         <li>Make a "Safe vs Unsafe" sorting chart</li>
                     </ul>
-                </div>
+                </article>
 
                 <!-- Level 2: Middle School (Ages 11-13) -->
-                <div class="roadmap-item">
+                <article class="roadmap-item">
                     <h3>Level 2: Cyber Explorer (Middle School)</h3>
                     <p><strong>Age:</strong> 6-8<br>
                     <strong>Goal:</strong> Understand how technology works</p>
@@ -80,10 +105,10 @@
                         <li>Build a simple firewall with blocks</li>
                         <li>Watch cybersecurity documentaries for kids</li>
                     </ul>
-                </div>
+                </article>
 
                 <!-- Level 3: High School (Ages 14-18) -->
-                <div class="roadmap-item">
+                <article class="roadmap-item">
                     <h3>Level 3: Cyber Defender (High School)</h3>
                     <p><strong>Age:</strong> 9-12<br>
                     <strong>Goal:</strong> Advanced security concepts and hands-on practice</p>
@@ -102,10 +127,10 @@
                         <li>Build a secure password manager</li>
                         <li>Join a school cybersecurity club</li>
                     </ul>
-                </div>
+                </article>
 
                 <!-- Level 4: Beyond School -->
-                <div class="roadmap-item">
+                <article class="roadmap-item">
                     <h3>Level 4: Cyber Professional (Beyond School)</h3>
                     <p><strong>Goal:</strong> Become a certified Cyber Security Analyst</p>
                     
@@ -121,13 +146,13 @@
                         <li>Intern with security teams</li>
                         <li>Stay curious and keep learning!</li>
                     </ul>
-                </div>
+                </article>
             </div>
         </section>
     </main>
 
     <!-- Footer with project information -->
-    <footer>
+    <footer role="contentinfo">
         <small>CyberChibi Demo - A project to inspire the next generation of Cyber Security Analysts</small>
         <p>Ready to start your cybersecurity journey? Pick your level and begin!</p>
     </footer>
