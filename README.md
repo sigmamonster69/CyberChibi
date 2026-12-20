@@ -6,4 +6,4 @@ CyberChibi is an educational platform built to introduce K-12 students to the wo
 
 ## Getting Started
 
-Open `index.html` in your browser to explore the roadmap and begin learning!
+Visit our [GitHub Pages site](https://babymoney.github.io/CyberChibi/) to explore the roadmap and begin learning!
