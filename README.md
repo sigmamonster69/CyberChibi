@@ -1,5 +1,5 @@
-<img src="./Cyberchibi penguin with cyan wordmark.png" width="450">
-<p align="right">
+<p align="center">
+  <img src="./Cyberchibi penguin with cyan wordmark.png" width="350" alt="CyberChibi logo">
   <img src="./cyberchibi_real_penguins_with_laptops.jpeg" width="450" alt="CyberChibi penguins with laptops">
 </p>
 # CyberChibi
