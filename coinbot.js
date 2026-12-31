@@ -90,11 +90,11 @@
 
   /* --------------------- widget UI ------------------------ */
   var CSS = [
-    ".cb-fab{position:fixed;bottom:20px;right:20px;z-index:9999;border:none;",
+    ".cb-fab{position:fixed;bottom:20px;right:88px;z-index:9999;border:none;",
     "border-radius:50%;width:60px;height:60px;font-size:28px;cursor:pointer;",
     "background:#00e5ff;color:#002b33;box-shadow:0 4px 14px rgba(0,0,0,.35)}",
     ".cb-fab:hover{transform:scale(1.07)}",
-    ".cb-panel{position:fixed;bottom:90px;right:20px;z-index:9999;width:320px;",
+    ".cb-panel{position:fixed;bottom:90px;right:88px;z-index:9999;width:320px;",
     "max-width:calc(100vw - 40px);height:420px;max-height:calc(100vh - 120px);",
     "display:none;flex-direction:column;background:#0d1b2a;color:#e0f7fa;",
     "border:2px solid #00e5ff;border-radius:12px;overflow:hidden;",
