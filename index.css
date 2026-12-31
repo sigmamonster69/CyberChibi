@@ -77,3 +77,44 @@ body {
     .reader .face { font-size: .9rem; }
 }
 @media (prefers-reduced-motion: reduce) { .reader .book, .reader .sheet { transition: none; } }
+
+/* ------------------------------------------------------------
+   QwenBot integration (site-level companion styles)
+   The chat widget itself is injected by qwenbot.js; these rules
+   tie it into the CyberChibi look and reserve layout space.
+   ------------------------------------------------------------ */
+:root {
+    --qwen-brand: #615aff;
+    --qwen-brand-dark: #4a43cc;
+    --qwen-panel-bg: #101223;
+}
+
+/* Bot launcher buttons share a consistent dock at bottom-right */
+.qb-btn {
+    background: linear-gradient(135deg, var(--qwen-brand), var(--qwen-brand-dark)) !important;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.qb-btn:hover {
+    box-shadow: 0 6px 20px rgba(97, 90, 255, .55);
+}
+
+/* Chat panel picks up the site's rounded, soft-shadow language */
+.qb-panel {
+    border-radius: 16px !important;
+    backdrop-filter: blur(6px);
+}
+.qb-panel .qb-head {
+    background: linear-gradient(90deg, #1a1d3a, #23264a);
+}
+
+/* Footer note pointing users to the assistant */
+footer small + p::after {
+    content: " 💬 Tap 🤖 (QwenBot) for AI help, or 🪙 (CoinBot) for crypto basics.";
+    color: #17474a;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    /* Keep both bots thumb-reachable on phones */
+    .qb-btn { width: 50px; height: 50px; font-size: 22px; }
+}

@@ -83,7 +83,19 @@
     "background:#0c0e1c;color:#e8eaf6;font-size:13px}",
     ".qb-in button{padding:8px 14px;border-radius:8px;border:none;background:#615aff;color:#fff;",
     "cursor:pointer;font-weight:600}",
-    ".qb-in button:disabled{opacity:.5;cursor:wait}"
+    ".qb-in button:disabled{opacity:.5;cursor:wait}",
+    ".qb-stop{background:#8a2b3a !important}",
+    ".qb-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 8px}",
+    ".qb-chip{border:1px solid #2c2f55;background:#1a1d3a;color:#9fa8da;border-radius:999px;",
+    "padding:4px 10px;font-size:11px;cursor:pointer}",
+    ".qb-chip:hover{background:#615aff;color:#fff;border-color:#615aff}",
+    ".qb-typing span{display:inline-block;width:6px;height:6px;margin-right:3px;border-radius:50%;",
+    "background:#9fa8da;animation:qbBlink 1.2s infinite}",
+    ".qb-typing span:nth-child(2){animation-delay:.2s}",
+    ".qb-typing span:nth-child(3){animation-delay:.4s}",
+    "@keyframes qbBlink{0%,80%,100%{opacity:.25}40%{opacity:1}}",
+    "@media (max-width:480px){.qb-panel{width:calc(100vw - 24px);right:12px}.qb-btn{right:12px;bottom:12px}}",
+    "@media (prefers-reduced-motion: reduce){.qb-typing span{animation:none}}"
   ].join("");
 
   var html = [
@@ -96,6 +108,11 @@
     '    <input type="password" id="qbKey" placeholder="Paste your DashScope API key (sk-...)" />',
     '    <small>Stored only in this browser (localStorage) and sent only to the Qwen endpoint.</small></div>',
     '  <div class="qb-log" id="qbLog"></div>',
+    '  <div class="qb-chips" id="qbChips">',
+    '    <button class="qb-chip">What is a password?</button>',
+    '    <button class="qb-chip">How do I spot a scam link?</button>',
+    '    <button class="qb-chip">What is Bitcoin?</button>',
+    '    <button class="qb-chip">How do hackers get in?</button></div>',
     '  <div class="qb-in">',
     '    <input id="qbInput" placeholder="Ask me about cyber safety…" />',
     '    <button id="qbSend">Send</button></div>',
@@ -105,6 +122,7 @@
   /* -------------------- state -------------------- */
   var history = []; // {role:'user'|'assistant', content:string}
   var busy = false;
+  var controller = null; // AbortController for the in-flight request
 
   function apiKey() {
     try { return localStorage.getItem(KEY_STORAGE) || ""; } catch (e) { return ""; }
@@ -121,13 +139,14 @@
   }
 
   /* -------------------- Qwen API call -------------------- */
-  function askQwen(userText) {
+  function askQwen(userText, signal) {
     var messages = [{ role: "system", content: QWENBOT_CONFIG.systemPrompt }]
       .concat(history.slice(-QWENBOT_CONFIG.maxHistory))
       .concat([{ role: "user", content: userText }]);
 
     return fetch(QWENBOT_CONFIG.endpoint, {
       method: "POST",
+      signal: signal,
       headers: {
         "Content-Type": "application/json",
         Authorization: "Bearer " + apiKey()
@@ -152,31 +171,51 @@
     });
   }
 
+  function setSendMode(sending) {
+    var btn = document.getElementById("qbSend");
+    btn.textContent = sending ? "Stop" : "Send";
+    btn.classList.toggle("qb-stop", sending);
+    btn.disabled = false;
+  }
+
+  function stopRequest() {
+    if (controller) controller.abort();
+  }
+
   function sendQuestion(text) {
-    if (busy || !text) return;
+    if (!text) return;
+    if (busy) { stopRequest(); return; } // Send button doubles as Stop while busy
     if (!apiKey()) {
       document.getElementById("qbSet").classList.add("qb-show");
       addBubble("qb-err", "I need a Qwen API key first! Click ⚙️ above and paste your DashScope key (starts with sk-).");
       return;
     }
     busy = true;
-    var btn = document.getElementById("qbSend");
-    btn.disabled = true;
+    setSendMode(true);
     addBubble("qb-user", text);
-    var thinking = addBubble("qb-bot", "…thinking");
-    askQwen(text)
+    // Animated three-dot typing indicator instead of plain "…thinking"
+    var thinking = addBubble("qb-bot qb-typing", "");
+    for (var i = 0; i < 3; i++) thinking.appendChild(document.createElement("span"));
+    controller = new AbortController();
+    askQwen(text, controller.signal)
       .then(function (answer) {
+        thinking.classList.remove("qb-typing");
         thinking.textContent = answer;
         history.push({ role: "user", content: text });
         history.push({ role: "assistant", content: answer });
       })
       .catch(function (err) {
         thinking.remove();
-        addBubble("qb-err", "Oops, the Qwen API said: " + err.message);
+        if (err && err.name === "AbortError") {
+          addBubble("qb-bot", "(stopped)");
+        } else {
+          addBubble("qb-err", "Oops, the Qwen API said: " + err.message);
+        }
       })
       .finally(function () {
         busy = false;
-        btn.disabled = false;
+        controller = null;
+        setSendMode(false);
         document.getElementById("qbLog").scrollTop = 1e9;
       });
   }
@@ -212,6 +251,13 @@
     });
     document.getElementById("qbInput").addEventListener("keydown", function (e) {
       if (e.key === "Enter") document.getElementById("qbSend").click();
+    });
+    // Quick-question starter chips
+    document.getElementById("qbChips").addEventListener("click", function (e) {
+      var chip = e.target.closest(".qb-chip");
+      if (!chip) return;
+      sendQuestion(chip.textContent);
+      this.style.display = "none"; // hide starters after first question
     });
 
     addBubble("qb-bot", "Hi! I'm QwenBot 🤖 — a real AI powered by Qwen. Ask me anything about staying safe online, hacking careers, Bitcoin, or code!");
