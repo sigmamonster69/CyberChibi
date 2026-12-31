@@ -1,0 +1,11 @@
+{
+  "model": {
+    "name": "qwen3-coder-plus",
+    "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  },
+  "envKey": "QWEN_API_KEY",
+  "selectedAuthType": "openai",
+  "context": {
+    "fileName": ["QWEN.md"]
+  }
+}
